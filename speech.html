@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="app-container">
+            <h1> Text to Speech</h1>
+            <h3> Enter Text and convert to speech</h3>
+        </div>
+
+        <div class="interaction-container">
+            <textarea id="textToConvert"
+            placeholder="Enter text to convert to speech"
+            id=""  class="text-control">
+
+            </textarea>
+            <p class="error-para"></p>
+            <button class="btn" id="convertBtn">
+                Play converted sound
+            </button>
+        </div>
+    </div>
+    <script>
+        const text =document.getElementById('textToConvert');
+        const convertBtn=document.getElementById('convertBtn')
+
+        convertBtn.addEventListener('click',function(){
+            const speechSynth=window.speechSynthesis;
+            const enteredText=text.value;
+
+            if(!speechSynth.speaking && !enteredText.trim().length){
+                        error.textContent = "Please enter some text!";
+                              return;
+            }
+            if(!speechSynth.speaking && enteredText.trim().length){
+                const newUtter=new SpeechSynthesisUtterance(enteredText);
+                speechSynth.speak(newUtter);
+                convertBtn.textContent="SOund is playing"
+            }
+        
+        })
+    </script>
+</body>
+</html>
